@@ -4,55 +4,60 @@ public class Task2 {
     static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("Введите два целых числа: ");
-        int a = scanner.nextInt();
-        int b = scanner.nextInt();
-        boolean check = true;
-        while (check){
-            menu();
-            int i = scanner.nextInt();
-            switch (i){
-                case 1:
-                    comparator(a, b);
-                    break;
-                case 2, 3, 4, 5:
-                    calculator(i, a, b);
-                    break;
-                default:
-                    check = false;
-                    break;
+        boolean mainMenu = true;
+        while (mainMenu) {
+            System.out.println("\n" +
+                    "Что хотите выполнить:" + "\n" +
+                    "1.Операции с целыми числами" + "\n" +
+                    "2.Сравнить строки" + "\n" +
+                    "3.Вывести четные числа целочисленного массива" + "\n" +
+                    "0.Выйти");
+            int j = scanner.nextInt();
+            if (j == 1) {
+                boolean check = true;
+                while (check) {
+                    System.out.println("Введите два целых числа: ");
+                    int a = scanner.nextInt();
+                    int b = scanner.nextInt();
+                    menu();
+                    int i = scanner.nextInt();
+                    IntOprions intOprions = new IntOprions(a, b, i);
+                    switch (i) {
+                        case 1:
+                            intOprions.comparator();
+                            break;
+                        case 2, 3, 4, 5:
+                            intOprions.calculator();
+                            break;
+                        case 6:
+                            check = false;
+                            break;
+                        default:
+                            check = false;
+                            mainMenu = false;
+                            break;
+                    }
+                }
+            } else if (j == 2) {
+                scanner.nextLine();
+                System.out.println("Введите две строки для сравнения:");
+                System.out.print("Первая строка: ");
+                String a = scanner.nextLine();
+                System.out.print("Вторая строка: ");
+                String b = scanner.nextLine();
+                CompareStr compareStr = new CompareStr(a, b);
+                compareStr.compare();
+            } else if (j == 3) {
+                ArrayCheck arrayCheck = new ArrayCheck();
+                arrayCheck.check();
+            } else if (j == 0){
+                break;
+            } else {
+                System.out.println("Введите число из меню");
             }
         }
-
     }
 
-    public static void comparator(int a, int b){
-        if (a > b) System.out.println("a > b");
-        else if (a < b) System.out.println("a < b");
-        else System.out.println("a = b");
-    }
-
-    public static void calculator(int i, int a, int b){
-        switch (i){
-            case 2:
-                System.out.println("a + b = " + (a + b));
-                break;
-            case 3:
-                System.out.println("a - b = " + (a - b));
-                break;
-            case 4:
-                if (b == 0){
-                    System.out.println("Нельзя делить на ноль. Попробуйте перезапустить программу и ввести другое число.");
-                    break;
-                } else {
-                    System.out.println("a / b = " + (a / b));
-                    break;
-                }
-            case 5:
-                System.out.println("a * b = " + (a * b));
-                break;
-        }
-    }
 
     public static void menu(){
         System.out.println("Введите номер опции:");
@@ -61,6 +66,7 @@ public class Task2 {
                 "3.Вычитание" + "\n" +
                 "4.Деление" + "\n" +
                 "5.Умножение" + "\n" +
+                "6.Назад" + "\n" +
                 "0.Выход");
     }
 }
